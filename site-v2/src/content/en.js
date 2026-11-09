@@ -65,7 +65,7 @@ export default {
         logo: { type: 'img', src: '/brand/products/sealr.png', fill: true },
         status: 'Live on the iOS App Store · Android coming soon',
         live: true,
-        desc: 'Non-custodial wallet monitoring: zero private keys, read-only architecture, sub-second alerts, and critical notifications that break through Do-Not-Disturb. Built for cold-wallet holders, corporate treasuries and multisig operators.',
+        desc: 'Non-custodial wallet monitoring: zero private keys, read-only architecture, alerts after chain confirmation. Delivery depends on the network, iOS and notification settings. Time Sensitive alerts may be delivered during Focus when permitted in your settings. Built for cold-wallet holders, corporate treasuries and multisig operators.',
         chains: 'BTC · ETH · BNB · Polygon · TRON · SOL',
         link: { text: 'Visit sealr.io', href: 'https://sealr.io' },
       },

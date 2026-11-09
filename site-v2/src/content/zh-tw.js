@@ -65,7 +65,7 @@ export default {
         logo: { type: 'img', src: '/brand/products/sealr.png', fill: true },
         status: 'iOS 已上線 App Store · Android 即將推出',
         live: true,
-        desc: '非託管錢包監控應用：零私鑰、只讀架構，錢包異動秒級推送，關鍵警報可穿透勿擾模式。面向冷錢包持有人、企業金庫與多簽管理者。',
+        desc: '非託管錢包監控應用：零私鑰、只讀架構，鏈上確認後發送異動提醒。送達受網絡、iOS 和通知設定影響；允許「時效性通知」後，提醒可能在專注模式下送達。面向冷錢包持有人、企業金庫與多簽管理者。',
         chains: 'BTC · ETH · BNB · Polygon · TRON · SOL',
         link: { text: '造訪 sealr.io', href: 'https://sealr.io' },
       },

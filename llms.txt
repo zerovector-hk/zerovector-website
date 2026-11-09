@@ -13,7 +13,7 @@ ZEROVECTOR LIMITED is a Hong Kong–based virtual asset RegTech company. We prov
 
 ## Products
 
-- **Sealr** (https://sealr.io): Non-custodial wallet monitoring app — zero private keys, read-only architecture, sub-second alerts. Live on the iOS App Store; supports BTC, ETH, BNB, Polygon, TRON, SOL; Android coming soon.
+- **Sealr** (https://sealr.io): Non-custodial wallet monitoring app — zero private keys, read-only architecture, alerts after chain confirmation. Delivery depends on the network, iOS and notification settings; Time Sensitive alerts may be delivered during Focus when permitted in your settings. Live on the iOS App Store; supports BTC, ETH, BNB, Polygon, TRON, SOL; Android coming soon.
 - **MerkleClaw** (https://merkleclaw.com): AI-powered on-chain intelligence engine — transaction-graph construction, clustering attribution and behavioral modeling for enterprise and institutional analyst teams.
 - **ThreatLedger** (https://threatledger.net): Threat-intelligence collaboration platform — structured sharing of risk addresses, incident intelligence and research.
 
