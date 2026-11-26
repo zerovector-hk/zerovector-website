@@ -58,7 +58,7 @@ export default {
   },
   products: {
     title: 'Products',
-    sub: 'A proprietary suite spanning asset monitoring, on-chain intelligence and threat collaboration.',
+    sub: 'Our products help teams monitor assets, analyze on-chain activity and detect possible credential exposure.',
     items: [
       {
         name: 'Sealr',
@@ -76,10 +76,11 @@ export default {
         link: { text: 'Visit merkleclaw.com', href: 'https://merkleclaw.com' },
       },
       {
-        name: 'ThreatLedger',
-        logo: { type: 'img', src: '/brand/products/threatledger.svg', fill: true },
-        desc: 'Threat-intelligence collaboration platform: structured sharing of risk addresses, incident intelligence and research, connecting researchers with institutions.',
-        link: { text: 'Visit threatledger.net', href: 'https://threatledger.net' },
+        id: 'keylure',
+        name: 'KeyLure',
+        logo: { type: 'img', src: '/brand/products/keylure.svg', fill: true },
+        desc: 'Web3 teams can place decoy credentials, such as simulated API keys or wallet recovery phrases, in environments they are authorized to monitor. When someone contacts the associated monitoring endpoint, KeyLure alerts the team and records which decoy triggered the alert for review.',
+        link: { text: 'Ask about KeyLure', href: '#contact' },
       },
     ],
   },
@@ -127,7 +128,7 @@ export default {
         links: [
           { text: 'Sealr', href: 'https://sealr.io' },
           { text: 'MerkleClaw', href: 'https://merkleclaw.com' },
-          { text: 'ThreatLedger', href: 'https://threatledger.net' },
+          { text: 'KeyLure', href: '#keylure' },
         ],
       },
       {

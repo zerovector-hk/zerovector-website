@@ -306,17 +306,17 @@ const translations = {
                 ],
                 tags: ['企業級', '執法專用']
             },
-            threat: {
-                name: 'ThreatLedger',
-                tagline: '威脅帳本',
-                description: '專注區塊鏈的威脅情報社群平台——惡意地址、攻擊合約、黑客畫像，鏈上每一筆威脅，永久存檔',
+            keylure: {
+                name: 'KeyLure',
+                tagline: 'Web3 憑證外洩預警',
+                description: 'KeyLure 讓 Web3 團隊在獲授權的環境中放置誘餌憑證，例如模擬 API 金鑰或錢包復原詞。當有人存取誘餌對應的監測端點，團隊便可收到告警，查明觸發的是哪一份誘餌，並覆核事件紀錄。',
                 features: [
-                    '惡意地址黑名單資料庫',
-                    '智能合約漏洞特徵庫',
-                    '社群情報共享與評級',
-                    '跨鏈威脅 API 接入'
+                    '憑證誘餌',
+                    '監測端點告警',
+                    '布放位置追溯',
+                    '事件紀錄覆核'
                 ],
-                tags: ['情報社群', '區塊鏈安全']
+                tags: ['Web3', '憑證誘餌']
             }
         }
     },
@@ -351,17 +351,17 @@ const translations = {
                 ],
                 tags: ['企业级', '执法专用']
             },
-            threat: {
-                name: 'ThreatLedger',
-                tagline: '威胁账本',
-                description: '专注区块链的威胁情报社区平台——恶意地址、攻击合约、黑客画像，链上每一笔威胁，永久存档',
+            keylure: {
+                name: 'KeyLure',
+                tagline: 'Web3 凭证泄露预警',
+                description: 'KeyLure 让 Web3 团队在获授权的环境中放置诱饵凭证，例如模拟 API 密钥或钱包恢复词。当有人访问诱饵对应的监测端点，团队便可收到告警，查明触发的是哪一份诱饵，并复核事件记录。',
                 features: [
-                    '恶意地址黑名单数据库',
-                    '智能合约漏洞特征库',
-                    '社区情报共享与评级',
-                    '跨链威胁 API 接入'
+                    '凭证诱饵',
+                    '监测端点告警',
+                    '布放位置追溯',
+                    '事件记录复核'
                 ],
-                tags: ['情报社区', '区块链安全']
+                tags: ['Web3', '凭证诱饵']
             }
         }
     },
@@ -396,17 +396,17 @@ const translations = {
                 ],
                 tags: ['Enterprise', 'Law Enforcement']
             },
-            threat: {
-                name: 'ThreatLedger',
-                tagline: 'On-chain Threat Intelligence',
-                description: 'Blockchain-native threat intelligence community — malicious addresses, exploit contracts, hacker profiles. Every on-chain threat, permanently on record.',
+            keylure: {
+                name: 'KeyLure',
+                tagline: 'Credential exposure monitoring for Web3',
+                description: 'Web3 teams can place decoy credentials, such as simulated API keys or wallet recovery phrases, in environments they are authorized to monitor. When someone contacts the associated monitoring endpoint, KeyLure alerts the team and records which decoy triggered the alert for review.',
                 features: [
-                    'Malicious Address Blacklist DB',
-                    'Smart Contract Exploit Signatures',
-                    'Community Intel Sharing & Rating',
-                    'Cross-chain Threat API'
+                    'Decoy credentials',
+                    'Endpoint alerts',
+                    'Deployment tracking',
+                    'Event review'
                 ],
-                tags: ['Intel Community', 'Chain Security']
+                tags: ['Web3', 'Decoy credentials']
             }
         }
     }

@@ -134,7 +134,7 @@ const techIcons = [
     <p class="sub reveal">{t.products.sub}</p>
     <div class="prod-grid">
       {t.products.items.map((p, i) => (
-        <article class="prod-card reveal" style={`--d:${i * 0.09}s`}>
+        <article id={p.id} class="prod-card reveal" style={`--d:${i * 0.09}s`}>
           <div class="prod-head">
             <span class={'prod-logo' + (p.logo?.fill ? ' fill' : '')}>
               <img src={p.logo.src} alt={p.name + ' logo'} loading="lazy" />
@@ -148,7 +148,7 @@ const techIcons = [
           </div>
           <p>{p.desc}</p>
           {p.chains && <p class="chains-line">{p.chains}</p>}
-          {p.link && <a class="prod-link" href={p.link.href} target="_blank" rel="noopener">{p.link.text}<span class="arr">→</span></a>}
+          {p.link && <a class="prod-link" href={p.link.href} target={p.link.href.startsWith('https://') ? '_blank' : undefined} rel={p.link.href.startsWith('https://') ? 'noopener' : undefined}>{p.link.text}<span class="arr">→</span></a>}
         </article>
       ))}
     </div>

@@ -58,7 +58,7 @@ export default {
   },
   products: {
     title: '產品',
-    sub: '自研產品矩陣：從資產監控到鏈上情報與威脅協作。',
+    sub: '三款產品分別用於資產監控、鏈上情報分析及憑證外洩預警。',
     items: [
       {
         name: 'Sealr',
@@ -76,10 +76,11 @@ export default {
         link: { text: '造訪 merkleclaw.com', href: 'https://merkleclaw.com' },
       },
       {
-        name: 'ThreatLedger',
-        logo: { type: 'img', src: '/brand/products/threatledger.svg', fill: true },
-        desc: '威脅情報協作平台：風險地址庫、事件情報與研究成果的結構化共享，連接安全研究者與機構用戶。',
-        link: { text: '造訪 threatledger.net', href: 'https://threatledger.net' },
+        id: 'keylure',
+        name: 'KeyLure',
+        logo: { type: 'img', src: '/brand/products/keylure.svg', fill: true },
+        desc: 'KeyLure 讓 Web3 團隊在獲授權的環境中放置誘餌憑證，例如模擬 API 金鑰或錢包復原詞。當有人存取誘餌對應的監測端點，團隊便可收到告警，查明觸發的是哪一份誘餌，並覆核事件紀錄。',
+        link: { text: '查詢 KeyLure', href: '#contact' },
       },
     ],
   },
@@ -127,7 +128,7 @@ export default {
         links: [
           { text: 'Sealr', href: 'https://sealr.io' },
           { text: 'MerkleClaw', href: 'https://merkleclaw.com' },
-          { text: 'ThreatLedger', href: 'https://threatledger.net' },
+          { text: 'KeyLure', href: '#keylure' },
         ],
       },
       {

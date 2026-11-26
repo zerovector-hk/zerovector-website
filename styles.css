@@ -546,7 +546,7 @@ body {
     background: #7c3aed;
 }
 
-.product-card-threat::before {
+.product-card-keylure::before {
     background: #f97316;
 }
 
@@ -569,7 +569,7 @@ body {
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
 }
 
-.product-card-threat:hover {
+.product-card-keylure:hover {
     border-color: rgba(255, 255, 255, 0.12);
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
 }
@@ -596,7 +596,7 @@ body {
     box-shadow: none;
 }
 
-.product-icon-threat {
+.product-icon-keylure {
     background: #f97316;
     box-shadow: none;
 }
