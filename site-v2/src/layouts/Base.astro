@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Fonts from '../components/Fonts.astro';
 
 const { t } = Astro.props;
 const site = 'https://zerovector.hk';
@@ -48,30 +49,31 @@ const orgJsonLd = JSON.stringify({
     <meta name="twitter:image" content="https://zerovector.hk/og-image.png" />
     <meta name="theme-color" content="#0B1F3A" />
     <script type="application/ld+json" set:html={orgJsonLd} />
-    <link rel="prefetch" href={langHrefs.tw} />
-    <link rel="prefetch" href={langHrefs.cn} />
-    <link rel="prefetch" href={langHrefs.en} />
+    <Fonts lang={t.lang} />
     <script is:inline>
       if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
     </script>
     {t.path === '/' && (
       <script is:inline>
-        /* Auto language routing on first landing at root.
-           Manual choice (stored in localStorage) always wins; runs before paint. */
-        (function () {
-          try {
-            if (localStorage.getItem('zv-lang')) return;
-            var p = location.pathname;
-            if (p !== '/' && p !== '/index.html') return;
-            var l = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
-            if (!l) return;
-            if (l.indexOf('zh') === 0) {
-              if (/hans|cn|sg|my/.test(l)) location.replace('/cn/');
-              /* zh-hant / zh-tw / zh-hk / zh-mo → stay on default */
-            } else {
-              location.replace('/en/');
+        (() => {
+          if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+          // A link to the Traditional Chinese homepage from a localized page
+          // is an explicit destination, including when storage is unavailable.
+          if (document.referrer) {
+            const from = new URL(document.referrer);
+            if (from.origin === location.origin &&
+                /^\/(?:cn\/|en\/)?(?:(?:index|legal|privacy|terms)\.html)?$/.test(from.pathname)) return;
+          }
+          let choice;
+          try { choice = localStorage.getItem('zv-lang'); } catch {}
+          const locale = (navigator.languages?.[0] || navigator.language || 'zh-TW').toLowerCase();
+          if (!['tw', 'cn', 'en'].includes(choice)) {
+            choice = 'en';
+            if (locale.startsWith('zh')) {
+              choice = /hant/.test(locale) || !/hans|cn|sg|my/.test(locale) ? 'tw' : 'cn';
             }
-          } catch (e) {}
+          }
+          if (choice !== 'tw') location.replace('/' + choice + '/' + location.search + location.hash);
         })();
       </script>
     )}
@@ -81,7 +83,7 @@ const orgJsonLd = JSON.stringify({
 
     <header class="site-header">
       <nav class="nav wrap" aria-label="Main">
-        <a class="nav-logo" href={t.path} aria-label="ZEROVECTOR">
+        <a class="nav-logo" href={t.home ?? t.path} aria-label="ZEROVECTOR">
           <svg viewBox="0 0 56 56" aria-hidden="true">
             <path d="M6 17 V10 a3.5 3.5 0 0 1 3.5-3.5 H17" fill="none" stroke="#0B1F3A" stroke-width="4.5"/>
             <path d="M39 6.5 h7.5 a3.5 3.5 0 0 1 3.5 3.5 v7" fill="none" stroke="#0B1F3A" stroke-width="4.5"/>
@@ -94,22 +96,21 @@ const orgJsonLd = JSON.stringify({
           <span class="word">ZEROVECTOR</span>
         </a>
 
-        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true" />
+        <button type="button" class="menu-btn" aria-label={t.nav.menuLabel} aria-controls="nav-links">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
         <div class="nav-links" id="nav-links">
           <a href={home + '#services'}>{t.nav.services}</a>
           <a href={home + '#products'}>{t.nav.products}</a>
           <a href={home + '#technology'}>{t.nav.technology}</a>
           <a href={home + '#about'}>{t.nav.about}</a>
           <div class="lang-switch" aria-label="Language">
-            <a href={langHrefs.tw} aria-current={t.lang === 'zh-TW' ? 'true' : undefined}>繁</a>
-            <a href={langHrefs.cn} aria-current={t.lang === 'zh-CN' ? 'true' : undefined}>简</a>
-            <a href={langHrefs.en} aria-current={t.lang === 'en' ? 'true' : undefined}>EN</a>
+            <a data-lang="tw" href={langHrefs.tw} aria-current={t.lang === 'zh-TW' ? 'true' : undefined}>繁</a>
+            <a data-lang="cn" href={langHrefs.cn} aria-current={t.lang === 'zh-CN' ? 'true' : undefined}>简</a>
+            <a data-lang="en" href={langHrefs.en} aria-current={t.lang === 'en' ? 'true' : undefined}>EN</a>
           </div>
           <a class="nav-cta" href={home + '#contact'}>{t.nav.cta}</a>
         </div>
-        <label for="menu-toggle" class="menu-btn" aria-label={t.nav.menuLabel}>
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-        </label>
       </nav>
     </header>
 
@@ -209,18 +210,53 @@ const orgJsonLd = JSON.stringify({
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
       }
+      function initMenu() {
+        const button = document.querySelector('.menu-btn');
+        const links = document.getElementById('nav-links');
+        const nav = button.closest('nav');
+        const close = () => button.setAttribute('aria-expanded', 'false');
+        close();
+        button.addEventListener('click', () => {
+          button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+        });
+        links.addEventListener('click', (event) => {
+          const link = event.target.closest('a');
+          if (!link || button.getAttribute('aria-expanded') !== 'true') return;
+          close();
+          if (link.getAttribute('href').startsWith('#')) {
+            const target = document.getElementById(link.hash.slice(1));
+            if (target) {
+              target.setAttribute('tabindex', '-1');
+              target.focus({ preventScroll: true });
+            }
+          }
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+            close();
+            button.focus();
+          }
+        });
+        document.addEventListener('click', (event) => { if (!nav.contains(event.target)) close(); });
+        nav.addEventListener('focusout', (event) => { if (!nav.contains(event.relatedTarget)) close(); });
+        window.matchMedia('(max-width: 920px)').addEventListener('change', close);
+        window.addEventListener('pageshow', close);
+      }
       function initLangChoice() {
-        const map = { '繁': 'tw', '简': 'cn', 'EN': 'en' };
-        document.querySelectorAll('.lang-switch a').forEach((a) => {
-          a.addEventListener('click', () => {
-            try {
-              localStorage.setItem('zv-lang', map[a.textContent.trim()] || 'tw');
-            } catch (e) {}
+        const links = document.querySelectorAll('.lang-switch a');
+        const preserveLocation = () => {
+          links.forEach((link) => { link.href = link.pathname + location.search + location.hash; });
+        };
+        preserveLocation();
+        window.addEventListener('hashchange', preserveLocation);
+        links.forEach((link) => {
+          link.addEventListener('click', () => {
+            try { localStorage.setItem('zv-lang', link.dataset.lang); } catch {}
           });
         });
       }
       function initScrollSpy() {
-        const links = Array.from(document.querySelectorAll('.nav-links a[href*="#"]')).filter(
+        const links = Array.from(document.querySelectorAll('.nav-links > a[href*="#"]')).filter(
           (a) => !a.classList.contains('nav-cta')
         );
         if (!links.length || !('IntersectionObserver' in window)) return;
@@ -249,6 +285,7 @@ const orgJsonLd = JSON.stringify({
       }
       initReveal();
       initHeader();
+      initMenu();
       initLangChoice();
       initScrollSpy();
     </script>

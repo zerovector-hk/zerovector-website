@@ -13,7 +13,7 @@ export default {
     technology: '技術與方法',
     about: '關於',
     cta: '委託諮詢',
-    menuLabel: '開啟選單',
+    menuLabel: '選單',
   },
   hero: {
     eyebrow: '香港 · 虛擬資產監管科技',

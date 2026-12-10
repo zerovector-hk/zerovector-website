@@ -13,7 +13,7 @@ export default {
     technology: '技术与方法',
     about: '关于',
     cta: '委托咨询',
-    menuLabel: '打开菜单',
+    menuLabel: '菜单',
   },
   hero: {
     eyebrow: '香港 · 虚拟资产监管科技',

@@ -13,7 +13,7 @@ export default {
     technology: 'Methodology',
     about: 'About',
     cta: 'Request a Consultation',
-    menuLabel: 'Open menu',
+    menuLabel: 'Menu',
   },
   hero: {
     eyebrow: 'Hong Kong · Virtual Asset RegTech',

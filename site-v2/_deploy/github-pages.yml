@@ -33,11 +33,6 @@ jobs:
         working-directory: site-v2
       - run: npm run build
         working-directory: site-v2
-      # 保留仓库根目录的既有静态页面（legal/privacy/terms 等）直至迁移完成：
-      - run: |
-          cp ../legal.html ../privacy.html ../terms.html dist/ 2>/dev/null || true
-          echo "zerovector.hk" > dist/CNAME
-        working-directory: site-v2
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site-v2/dist

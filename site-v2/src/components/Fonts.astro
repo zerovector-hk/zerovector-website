@@ -1,0 +1,15 @@
+---
+import common from '../styles/fonts-common.css?url';
+import traditional from '../styles/fonts-tc.css?url';
+import simplified from '../styles/fonts-sc.css?url';
+
+const sheets = [common];
+if (Astro.props.lang === 'zh-TW') sheets.push(traditional);
+if (Astro.props.lang === 'zh-CN') sheets.push(simplified);
+---
+{sheets.map((href) => (
+  <>
+    <link rel="stylesheet" href={href} media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href={href} /></noscript>
+  </>
+))}
