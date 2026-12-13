@@ -4,7 +4,7 @@ export default defineConfig({
   site: 'https://zerovector.hk',
   output: 'static',
   trailingSlash: 'ignore',
-  // Inline the page layout. Fonts.astro loads cacheable font CSS separately.
+  // Inline layout and @font-face declarations. WOFF2 files remain cacheable.
   build: { inlineStylesheets: 'always' },
   vite: {
     css: {

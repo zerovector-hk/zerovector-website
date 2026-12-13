@@ -1,0 +1,82 @@
+---
+const { t } = Astro.props;
+const m = t.more;
+const groups = [
+  Object.entries(m.topics),
+  t.services.items.map(s => [s.slug, s.title]),
+  t.products.items.map(p => [p.id, p.name]),
+];
+const email = t.contact.email;
+---
+<div class="inquiry">
+  <section class="contact-card">
+    <h2>{t.contact.emailLabel}</h2>
+    <a id="address" href={'mailto:' + email}>{email}</a>
+    <div id="composer" hidden>
+      <label for="topic">{m.topic}</label>
+      <select id="topic">
+        {groups.map((items, i) => (
+          <optgroup label={m.groups[i]}>
+            {items.map(([key, label]) => <option value={key}>{label}</option>)}
+          </optgroup>
+        ))}
+      </select>
+      <p id="restriction" hidden>{t.services.items.find(s => s.slug === 'public-sector').desc}</p>
+      <p class="subject">{m.subject}<strong id="subject"></strong></p>
+    </div>
+    <p class="safety">{m.safety}</p>
+    <a class="btn btn-primary" id="draft" href={'mailto:' + email}>{m.compose} ↗</a>
+    <button class="btn btn-secondary" hidden id="copy" data-ok={m.copied} data-error={m.manual}>{m.copy}</button>
+    <div role="status" id="copy-status"></div>
+  </section>
+  <section>
+    <h2>{t.nav.cta}</h2>
+    <p>{m.mailHint}</p>
+    <p>{t.contact.responseNote}</p>
+    <p>{m.emergency}</p>
+    <a class="detail-link" href={t.footer.legal[1].href}>{t.footer.legal[1].text} →</a>
+  </section>
+</div>
+<script>
+  const topic = document.querySelector<HTMLSelectElement>('#topic')!;
+  const address = document.getElementById('address')!.textContent!.trim();
+  const copy = document.getElementById('copy')!;
+  const status = document.getElementById('copy-status')!;
+  function refresh() {
+    const subject = 'ZEROVECTOR · ' + topic.selectedOptions[0].text;
+    document.getElementById('subject')!.textContent = subject;
+    document.getElementById('draft')!.setAttribute('href', 'mailto:' + address + '?subject=' + encodeURIComponent(subject));
+    document.getElementById('restriction')!.hidden = topic.value !== 'public-sector';
+    status.textContent = '';
+  }
+  function restore() {
+    const selected = new URL(location.href).searchParams.get('topic');
+    topic.value = selected || 'business';
+    if (topic.selectedIndex < 0) topic.selectedIndex = 0;
+    refresh();
+  }
+  restore();
+  window.addEventListener('pageshow', restore);
+  topic.addEventListener('change', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('topic', topic.value);
+    history.replaceState(null, '', url);
+    document.querySelectorAll<HTMLAnchorElement>('.lang-switch a').forEach(a => a.search = url.search);
+    refresh();
+  });
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(address);
+      status.textContent = copy.dataset.ok!;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById('address')!);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      status.textContent = copy.dataset.error!;
+    }
+  });
+  copy.hidden = false;
+  document.getElementById('composer')!.hidden = false;
+</script>

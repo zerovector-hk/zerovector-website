@@ -13,9 +13,21 @@ ZEROVECTOR LIMITED is a Hong Kong–based virtual asset RegTech company. We prov
 
 ## Products
 
-- **Sealr** (https://sealr.io): Non-custodial wallet monitoring app — zero private keys, read-only architecture, alerts after chain confirmation. Delivery depends on the network, iOS and notification settings; Time Sensitive alerts may be delivered during Focus when permitted in your settings. Live on the iOS App Store; supports BTC, ETH, BNB, Polygon, TRON, SOL; Android coming soon.
+- **Sealr** (https://sealr.io): Non-custodial wallet monitoring app — zero private keys, read-only architecture, alerts after chain confirmation. Delivery depends on the network, iOS and notification settings; Time Sensitive alerts may be delivered during Focus when permitted in your settings. Live on the iOS App Store; supports BTC, ETH, BNB, Polygon, TRON, SOL.
 - **MerkleClaw** (https://merkleclaw.com): AI-powered on-chain intelligence engine — transaction-graph construction, clustering attribution and behavioral modeling for enterprise and institutional analyst teams.
-- **KeyLure** (https://zerovector.hk/en/#keylure): Web3 credential exposure monitoring. When a decoy’s monitoring endpoint receives a request, KeyLure alerts the team and records the event for review.
+- **KeyLure** (https://zerovector.hk/en/products/#keylure): Web3 credential exposure monitoring. When a decoy’s monitoring endpoint receives a request, KeyLure alerts the team and records the event for review.
+
+## Site guide
+
+- [Services and engagement process](https://zerovector.hk/en/services/)
+- [On-chain analysis](https://zerovector.hk/en/services/investigations/)
+- [Wallet and asset security](https://zerovector.hk/en/services/asset-security/)
+- [Digital forensics](https://zerovector.hk/en/services/digital-forensics/)
+- [Public sector support in the Hong Kong SAR and Mainland China only](https://zerovector.hk/en/services/public-sector/)
+- [Product comparison](https://zerovector.hk/en/products/)
+- [Sample analysis using fictional data](https://zerovector.hk/en/insights/)
+- [About ZEROVECTOR](https://zerovector.hk/en/about/)
+- [Contact and engagement inquiries](https://zerovector.hk/en/contact/)
 
 ## Methodology
 

@@ -1,51 +1,27 @@
-# ZEROVECTOR 官网 v2（RegTech 品牌重构版）
+# ZEROVECTOR 官网
 
-基于 **Astro 7** 的静态站点，按《UI 整体方案 v1.0》（`../docs/design/ui-redesign-proposal-v1.html`）实现。
+三语 Astro 静态站点。繁体中文使用根路径，简体中文和英文分别使用 /cn/ 和 /en/。首页、服务总览、四项服务详情、产品、关于、咨询、洞察和三份法律文件共 39 个正式页面。另有 404 页及三个旧地址跳转页。
 
-## 当前状态：P1 —— 三语新首页
+## 开发与验收
 
-- `/` 繁体中文（默认）· `/cn/` 简体中文 · `/en/` English
-- Logo 方向 A（ORIGIN 原点基准），Hero 文案 H-1「讓虛擬資產，經得起審視。」
-- 已实现板块：导航 / Hero / 信任条 / 核心服务（含公共部门「仅限港·陆」标注）/ 产品（Sealr 最新状态）/ 技术与方法 / 服务范围声明 / 关于与联络 / 页脚
-- 已按方案移除：合作伙伴板块、追回流程叙事、粒子动效、Font Awesome
-- 字体全部自托管（@fontsource，内地可正常加载），无 Google Fonts 外链
-- SEO：三语 hreflang、canonical、Organization JSON-LD、语义化标签
+使用 Node 22.12.0 或以上及 node /private/tmp/zerovector-audit.U4yvVU/package/bin/npm-cli.js 9.6.5 或以上，在 site-v2 内执行下列命令。
 
-## 本地开发
-
-```bash
-cd site-v2
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # 产出 dist/
-npm run preview  # 预览构建产物
+```sh
+node /private/tmp/zerovector-audit.U4yvVU/package/bin/npm-cli.js ci
+node /private/tmp/zerovector-audit.U4yvVU/package/bin/npm-cli.js run dev
+node /private/tmp/zerovector-audit.U4yvVU/package/bin/npm-cli.js run dev -- stop
+node /private/tmp/zerovector-audit.U4yvVU/package/bin/npm-cli.js run build
+node /private/tmp/zerovector-audit.U4yvVU/package/bin/npm-cli.js run preview
 ```
 
-## 目录结构
+- 三语首页和法律页位于 src/pages/。新增的内页由 src/pages/[...section].astro 静态生成。文案在 src/content/ 和 src/content/pages/。
+- 咨询页只接受预设类别。类别通过 topic 查询参数保留，邮件由用户的邮件应用编辑和发送。无脚本时保留邮箱和邮件链接。
+- 西文字体使用自托管的 Inter 与 IBM Plex Mono 拉丁字符集，中文使用本机字体。三种分享图位于 public/。
+- 构建后 scripts/flatten.mjs 整理法律页及旧地址，scripts/verify.mjs 校验站内链接、锚点、语言对应关系、结构化数据格式和字体体积，并从正式页面生成 sitemap.xml。
+- 手动检查首页导航高亮与回顶、手机菜单键盘退出、跨语言切换及咨询主题、复制邮箱与两个下载入口。公共部门服务仅限香港特别行政区及中国内地的依法授权机构。
 
-```
-site-v2/
-├── astro.config.mjs        # site: https://zerovector.hk
-├── public/
-│   ├── favicon.svg         # 新 favicon（深蓝底 + 原点标）
-│   └── brand/              # Logo A 资产（深浅底 mark / 组合标）
-├── src/
-│   ├── styles/global.css   # 设计令牌 + 全部组件样式（唯一样式来源）
-│   ├── content/            # 三语文案（zh-tw / zh-cn / en，单源结构）
-│   ├── layouts/Base.astro  # head/SEO/导航/页脚
-│   ├── components/Home.astro
-│   └── pages/              # index + cn/ + en/
-└── _deploy/github-pages.yml  # 上线切换用的 Actions 工作流（P3 再启用）
-```
+## 发布范围
 
-## 待办（P2 / P3）
+交付包为 site-v2/dist/。_deploy/github-pages.yml 是只上传该目录的候选工作流，尚未启用。若 Pages 仍从仓库根目录直接发布，源码和旧文件仍可能公开。切换前确认 Pages 配置及发布授权。
 
-- P2：服务四条线详情页、产品页、`/insights/`（研究与洞察）、咨询表单页、法务页换肤
-- P3：`_deploy/github-pages.yml` 移入 `.github/workflows/`，Pages Source 切为 GitHub Actions；
-  旧页面 301 映射（`recovery.html → /services/investigations/` 等）；更新 `sitemap.xml`、`llms.txt`、`og-card`
-- 文案口径：`†` 标注的数据上线前需创始人确认（见方案第 10 节决策项 3/5）
-
-## 规范
-
-新增任何文案，先对照方案第 08 节「新旧措辞对照表」：不出现「追回 / 案件提交 / 黑客」等旧词；
-涉及政府与执法机构的内容必须带「仅限香港特别行政区及中国内地」限定。
+根目录同时保留静态镜像。更新镜像时仅同步 dist/ 内的文件，核对变更，保留工程、设计资料及版本控制文件。不要将仓库根目录打包作为发布产物。

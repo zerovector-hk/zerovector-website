@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import Fonts from '../components/Fonts.astro';
 
 const { t } = Astro.props;
 const site = 'https://zerovector.hk';
@@ -8,7 +7,14 @@ const canonical = site + t.path;
 const home = t.home ?? '';
 const langHrefs = t.langHrefs ?? { tw: '/', cn: '/cn/', en: '/en/' };
 const altPaths = t.altPaths ?? { tw: '/', cn: '/cn/', en: '/en/' };
-const prefix = (href) => (href.startsWith('#') ? home + href : href);
+const root = home || t.path;
+const { more } = t;
+const og = site + '/og-image' + (t.lang === 'zh-TW' ? '' : t.lang === 'en' ? '-en' : '-cn') + '.png';
+const section = t.section;
+const navigation = [
+  ['services', t.nav.services], ['products', t.nav.products],
+  ['technology', t.nav.technology], ['insights', more.insights], ['about', t.nav.about],
+];
 
 const orgJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -16,11 +22,11 @@ const orgJsonLd = JSON.stringify({
   name: 'ZEROVECTOR LIMITED',
   alternateName: 'ZEROVECTOR',
   url: site,
+  '@id': site + '/#organization',
   logo: site + '/brand/logo.svg',
-  description: t.meta.description,
+  description: t.footer.tagline,
   email: 'support@zerovector.hk',
   address: { '@type': 'PostalAddress', addressRegion: 'Hong Kong SAR' },
-  sameAs: ['https://sealr.io', 'https://merkleclaw.com'],
 });
 ---
 <!DOCTYPE html>
@@ -42,14 +48,16 @@ const orgJsonLd = JSON.stringify({
     <meta property="og:description" content={t.meta.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="ZEROVECTOR" />
-    <meta property="og:image" content="https://zerovector.hk/og-image.png" />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:alt" content={t.hero.h1.join(t.lang === 'en' ? ' ' : '')} />
+    <meta property="og:locale" content={more.locale} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://zerovector.hk/og-image.png" />
+    <meta name="twitter:image" content={og} />
     <meta name="theme-color" content="#0B1F3A" />
     <script type="application/ld+json" set:html={orgJsonLd} />
-    <Fonts lang={t.lang} />
+    {t.schema && <script type="application/ld+json" set:html={JSON.stringify(t.schema)} />}
     <script is:inline>
       if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
     </script>
@@ -79,10 +87,10 @@ const orgJsonLd = JSON.stringify({
     )}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{more.skip}</a>
 
     <header class="site-header">
-      <nav class="nav wrap" aria-label="Main">
+      <nav class="nav wrap" aria-label={more.navigation}>
         <a class="nav-logo" href={t.home ?? t.path} aria-label="ZEROVECTOR">
           <svg viewBox="0 0 56 56" aria-hidden="true">
             <path d="M6 17 V10 a3.5 3.5 0 0 1 3.5-3.5 H17" fill="none" stroke="#0B1F3A" stroke-width="4.5"/>
@@ -100,16 +108,17 @@ const orgJsonLd = JSON.stringify({
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
         <div class="nav-links" id="nav-links">
-          <a href={home + '#services'}>{t.nav.services}</a>
-          <a href={home + '#products'}>{t.nav.products}</a>
-          <a href={home + '#technology'}>{t.nav.technology}</a>
-          <a href={home + '#about'}>{t.nav.about}</a>
-          <div class="lang-switch" aria-label="Language">
-            <a data-lang="tw" href={langHrefs.tw} aria-current={t.lang === 'zh-TW' ? 'true' : undefined}>繁</a>
-            <a data-lang="cn" href={langHrefs.cn} aria-current={t.lang === 'zh-CN' ? 'true' : undefined}>简</a>
-            <a data-lang="en" href={langHrefs.en} aria-current={t.lang === 'en' ? 'true' : undefined}>EN</a>
+          {navigation.map(([id, label]) => (
+            <a href={id === 'insights' || (home && id !== 'technology') ? root + id + '/' : home + '#' + id}
+               class:list={{ active: section === id }}
+               aria-current={section === id ? 'page' : undefined}>{label}</a>
+          ))}
+          <div class="lang-switch" role="group" aria-label={more.language}>
+            <a lang="zh-Hant" aria-label="繁體中文" data-lang="tw" href={langHrefs.tw} aria-current={t.lang === 'zh-TW' ? 'true' : undefined}>繁</a>
+            <a lang="zh-Hans" aria-label="简体中文" data-lang="cn" href={langHrefs.cn} aria-current={t.lang === 'zh-CN' ? 'true' : undefined}>简</a>
+            <a lang="en" aria-label="English" data-lang="en" href={langHrefs.en} aria-current={t.lang === 'en' ? 'true' : undefined}>EN</a>
           </div>
-          <a class="nav-cta" href={home + '#contact'}>{t.nav.cta}</a>
+          <a class="nav-cta" href={root + 'contact/'}>{t.nav.cta}</a>
         </div>
       </nav>
     </header>
@@ -141,7 +150,7 @@ const orgJsonLd = JSON.stringify({
             <div class="footer-col">
               <h4>{col.title}</h4>
               {col.links.map((l) => (
-                <a href={prefix(l.href)} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.text}</a>
+                <a href={l.href.startsWith('http') ? l.href : root + l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.text}</a>
               ))}
             </div>
           ))}
@@ -163,27 +172,10 @@ const orgJsonLd = JSON.stringify({
     </footer>
 
     <script is:inline>
-      function runCount(el) {
-        const target = parseInt(el.dataset.n, 10) || 0;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          el.textContent = String(target);
-          return;
-        }
-        const t0 = performance.now();
-        const dur = 950;
-        function tick(now) {
-          const p = Math.min(1, (now - t0) / dur);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = String(Math.round(target * eased));
-          if (p < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }
       function initReveal() {
         const els = document.querySelectorAll('.reveal:not(.in)');
         if (!('IntersectionObserver' in window)) {
           els.forEach((el) => el.classList.add('in'));
-          document.querySelectorAll('.count').forEach((c) => (c.textContent = c.dataset.n));
           return;
         }
         const io = new IntersectionObserver(
@@ -191,7 +183,6 @@ const orgJsonLd = JSON.stringify({
             for (const e of entries) {
               if (e.isIntersecting) {
                 e.target.classList.add('in');
-                e.target.querySelectorAll('.count').forEach(runCount);
                 io.unobserve(e.target);
               }
             }
@@ -256,32 +247,34 @@ const orgJsonLd = JSON.stringify({
         });
       }
       function initScrollSpy() {
-        const links = Array.from(document.querySelectorAll('.nav-links > a[href*="#"]')).filter(
-          (a) => !a.classList.contains('nav-cta')
-        );
-        if (!links.length || !('IntersectionObserver' in window)) return;
-        const byId = {};
-        links.forEach((a) => {
-          const id = a.getAttribute('href').split('#')[1];
-          if (id) byId[id] = a;
-        });
-        const spy = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => {
-              const link = byId[e.target.id];
-              if (!link) return;
-              if (e.isIntersecting) {
-                links.forEach((a) => a.classList.remove('active'));
-                link.classList.add('active');
-              }
-            });
-          },
-          { rootMargin: '-38% 0px -55% 0px' }
-        );
-        Object.keys(byId).forEach((id) => {
-          const sec = document.getElementById(id);
-          if (sec) spy.observe(sec);
-        });
+        const sections = Array.from(document.querySelectorAll('.nav-links > a[href^="#"]'))
+          .map(link => ({ link, target: document.getElementById(link.hash.slice(1)) }))
+          .filter(item => item.target);
+        if (!sections.length) return;
+        let pending = false;
+        let current;
+        function update() {
+          pending = false;
+          const marker = Math.min(320, Math.max(90, window.innerHeight * 0.35));
+          const next = sections.find(({ target }) => {
+            const rect = target.getBoundingClientRect();
+            return rect.top <= marker && rect.bottom > marker;
+          })?.link;
+          if (current === next) return;
+          current?.classList.remove('active');
+          current?.removeAttribute('aria-current');
+          next?.classList.add('active');
+          next?.setAttribute('aria-current', 'location');
+          current = next;
+        }
+        function schedule() {
+          if (!pending) requestAnimationFrame(update);
+          pending = true;
+        }
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        window.addEventListener('pageshow', schedule);
+        update();
       }
       initReveal();
       initHeader();

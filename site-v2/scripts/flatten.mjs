@@ -23,7 +23,7 @@ walk('dist');
 // The repository root owns these public URLs. Include them in every build so
 // local preview and Pages use the same artifact as the static checkout.
 for (const file of [
-  'CNAME', 'robots.txt', 'sitemap.xml', 'llms.txt', 'zv3b5baeaa1acbf7b7a86ae64b.txt',
+  'CNAME', 'robots.txt', 'llms.txt', 'zv3b5baeaa1acbf7b7a86ae64b.txt',
   'cases/index.html', 'recovery.html', 'report.html',
 ]) {
   const destination = join('dist', file);

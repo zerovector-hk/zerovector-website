@@ -1,37 +1,276 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://zerovector.hk/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/"/>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://zerovector.hk/about/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/about/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/cn/about/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/about/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/cn/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/contact/"/>
   </url>
   <url>
     <loc>https://zerovector.hk/cn/</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/cn/insights/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/insights/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/insights/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/insights/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/insights/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/cn/legal.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/legal.html"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/cn/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/cn/products/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/products/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/products/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/products/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/cn/services/asset-security/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/asset-security/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/asset-security/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/asset-security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/asset-security/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/cn/services/digital-forensics/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/digital-forensics/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/digital-forensics/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/digital-forensics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/digital-forensics/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/cn/services/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/cn/services/investigations/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/investigations/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/investigations/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/investigations/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/investigations/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/cn/services/public-sector/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/public-sector/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/public-sector/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/public-sector/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/public-sector/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/cn/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/terms.html"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/contact/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/about/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/contact/"/>
   </url>
   <url>
     <loc>https://zerovector.hk/en/</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/"/>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/"/>
   </url>
-  <url><loc>https://zerovector.hk/legal.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://zerovector.hk/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://zerovector.hk/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://zerovector.hk/cn/legal.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://zerovector.hk/cn/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://zerovector.hk/cn/terms.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://zerovector.hk/en/legal.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://zerovector.hk/en/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://zerovector.hk/en/terms.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url>
+    <loc>https://zerovector.hk/en/insights/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/insights/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/insights/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/insights/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/insights/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/en/legal.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/legal.html"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/en/products/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/products/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/products/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/products/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/en/services/asset-security/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/asset-security/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/asset-security/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/asset-security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/asset-security/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/en/services/digital-forensics/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/digital-forensics/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/digital-forensics/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/digital-forensics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/digital-forensics/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/en/services/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/en/services/investigations/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/investigations/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/investigations/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/investigations/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/investigations/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/en/services/public-sector/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/public-sector/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/public-sector/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/public-sector/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/public-sector/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/en/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/terms.html"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/insights/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/insights/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/insights/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/insights/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/insights/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/legal.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/legal.html"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/products/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/products/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/products/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/products/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/products/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/services/asset-security/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/asset-security/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/asset-security/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/asset-security/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/asset-security/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/services/digital-forensics/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/digital-forensics/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/digital-forensics/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/digital-forensics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/digital-forensics/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/services/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/services/investigations/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/investigations/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/investigations/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/investigations/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/investigations/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/services/public-sector/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/services/public-sector/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/services/public-sector/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/services/public-sector/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/services/public-sector/"/>
+  </url>
+  <url>
+    <loc>https://zerovector.hk/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://zerovector.hk/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zerovector.hk/cn/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zerovector.hk/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zerovector.hk/terms.html"/>
+  </url>
 </urlset>

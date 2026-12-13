@@ -1,0 +1,33 @@
+---
+const { t, detailed = false } = Astro.props;
+---
+<div class="prod-grid">
+  {t.products.items.map(p => (
+    <article id={p.id} class="prod-card">
+      <div class="prod-head">
+        <span class={'prod-logo' + (p.logo.fill ? ' fill' : '')}>
+          <img src={p.logo.src} alt="" loading="lazy" width="48" height="48" />
+        </span>
+        <div>
+          <h3>{p.name}</h3>
+          <p class="prod-status">{p.status}</p>
+        </div>
+      </div>
+      <p>{p.desc}</p>
+      {p.chains && <ul class="chains-line">{p.chains.map(chain => <li>{chain}</li>)}</ul>}
+      {detailed && <p class="product-use">{t.more.use[p.id]}</p>}
+      <div class="prod-actions">
+        {[p.action, p.link].map(link => {
+          const external = link.href.startsWith('https://');
+          if (detailed && !external && link === p.link) return null;
+          return (
+            <a class="prod-link" href={external ? link.href : t.path + link.href}
+               target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+              {link.text}<span aria-hidden="true">{external ? '↗' : '→'}</span>
+            </a>
+          );
+        })}
+      </div>
+    </article>
+  ))}
+</div>

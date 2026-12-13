@@ -1,4 +1,7 @@
+import more from './pages/en.js';
+
 export default {
+  more,
   lang: 'en',
   htmlLang: 'en',
   path: '/en/',
@@ -12,7 +15,7 @@ export default {
     products: 'Products',
     technology: 'Methodology',
     about: 'About',
-    cta: 'Request a Consultation',
+    cta: 'Contact us',
     menuLabel: 'Menu',
   },
   hero: {
@@ -25,34 +28,38 @@ export default {
     chip: 'ATTRIBUTED ✓',
   },
   trust: [
-    { num: '100+', label: 'Chains & assets covered' },
-    { num: 'Court-grade', label: 'Forensic reporting standard' },
-    { num: '24/7', label: 'Incident response' },
-    { num: 'Verifiable', label: 'Reproducible methodology' },
+    { num: 'Multi-chain', label: 'Transaction tracing' },
+    { num: 'Traceable', label: 'Evidence sources' },
+    { num: 'Response', label: 'By engagement scope' },
+    { num: 'Verifiable', label: 'Methods and findings' },
   ],
   services: {
     title: 'Core Services',
     sub: 'From on-chain analytics and asset security to digital forensics — delivered with reproducible methodology.',
     items: [
       {
+        slug: 'investigations',
         icon: 'graph',
         title: 'On-chain Analytics & Investigations',
         desc: 'Transaction-graph analytics, fund-flow tracing and risk attribution supporting due diligence, incident response and dispute resolution.',
       },
       {
+        slug: 'asset-security',
         icon: 'lock',
         title: 'Wallet & Asset Security',
         desc: 'Security assessment, incident response and long-term monitoring for hardware-wallet vulnerabilities, signing and key-management risks — for individual holders and corporate treasuries.',
       },
       {
+        slug: 'digital-forensics',
         icon: 'doc',
         title: 'Digital Forensics & Expert Reporting',
         desc: 'Evidence preservation, on-chain forensics, and expert reports and witness support suitable for legal proceedings.',
       },
       {
+        slug: 'public-sector',
         icon: 'gov',
         title: 'Public Sector Solutions',
-        desc: 'Capability building, analytics tooling and case support for duly authorized agencies in the Hong Kong SAR and Mainland China.',
+        desc: 'Capability building, analytics tooling and case support exclusively for duly authorized agencies in the Hong Kong SAR and Mainland China.',
       },
     ],
   },
@@ -61,17 +68,21 @@ export default {
     sub: 'Our products help teams monitor assets, analyze on-chain activity and detect possible credential exposure.',
     items: [
       {
+        id: 'sealr',
         name: 'Sealr',
         logo: { type: 'img', src: '/brand/products/sealr.png', fill: true },
-        status: 'Live on the iOS App Store · Android coming soon',
-        live: true,
-        desc: 'Non-custodial wallet monitoring: zero private keys, read-only architecture, alerts after chain confirmation. Delivery depends on the network, iOS and notification settings. Time Sensitive alerts may be delivered during Focus when permitted in your settings. Built for cold-wallet holders, corporate treasuries and multisig operators.',
-        chains: 'BTC · ETH · BNB · Polygon · TRON · SOL',
+        status: 'iOS · App Store',
+        desc: 'Monitor a public wallet address without sharing keys. Alerts follow chain confirmation. Delivery depends on network and notification settings.',
+        chains: ['BTC', 'ETH', 'BNB', 'Polygon', 'TRON', 'SOL'],
+        action: { text: 'App Store', href: 'https://apps.apple.com/app/id6798583130' },
         link: { text: 'Visit sealr.io', href: 'https://sealr.io' },
       },
       {
+        id: 'merkleclaw',
         name: 'MerkleClaw',
         logo: { type: 'img', src: '/brand/products/merkleclaw.svg' },
+        status: 'macOS · Windows',
+        action: { text: 'Download', href: 'https://merkleclaw.com/download/' },
         desc: 'AI-powered on-chain intelligence engine: transaction-graph construction, clustering attribution and behavioral modeling for enterprise and institutional analyst teams.',
         link: { text: 'Visit merkleclaw.com', href: 'https://merkleclaw.com' },
       },
@@ -79,8 +90,10 @@ export default {
         id: 'keylure',
         name: 'KeyLure',
         logo: { type: 'img', src: '/brand/products/keylure.svg', fill: true },
-        desc: 'Web3 teams can place decoy credentials, such as simulated API keys or wallet recovery phrases, in environments they are authorized to monitor. When someone contacts the associated monitoring endpoint, KeyLure alerts the team and records which decoy triggered the alert for review.',
-        link: { text: 'Ask about KeyLure', href: '#contact' },
+        status: 'Team inquiries',
+        desc: 'Place decoy credentials in authorized environments. When a monitoring endpoint receives a request, review the alert and identify which decoy triggered it.',
+        action: { text: 'Ask for a demo', href: 'contact/?topic=keylure' },
+        link: { text: more.details, href: 'products/#keylure' },
       },
     ],
   },
@@ -91,14 +104,14 @@ export default {
       { title: 'Data Ingestion', desc: 'Full-node and multi-source collection — cleaned, validated and normalized.', tag: 'Output: raw on-chain dataset' },
       { title: 'Graph Construction', desc: 'Address clustering and transaction modeling into a queryable fund-flow graph.', tag: 'Output: transaction graph' },
       { title: 'Attribution Analysis', desc: 'Behavioral modeling and cross-chain tracing with reproducible findings.', tag: 'Output: attribution findings' },
-      { title: 'Evidence Output', desc: 'Preservation and chain of custody — reports built for legal proceedings.', tag: 'Output: court-grade report' },
+      { title: 'Evidence Output', desc: 'Preservation and chain of custody — reports built for legal proceedings.', tag: 'Output: forensic report' },
     ],
     note: 'Our work follows reproducibility principles — transparent methods, documented process, verifiable findings — with reports prepared to the standards required by legal proceedings where needed.',
   },
   about: {
     title: 'About ZEROVECTOR',
     body: [
-      'ZEROVECTOR is a RegTech company dedicated to virtual asset security, built on on-chain analytics, asset security and court-grade digital forensics. Decentralization brings freedom — and risk. In an on-chain world where anonymity and transparency coexist, we support enterprises, individuals and public institutions across the full cycle: defense beforehand, response in the moment, forensics afterwards.',
+      'ZEROVECTOR is a RegTech company dedicated to virtual asset security, built on on-chain analytics, asset security and digital forensics. Decentralization brings freedom — and risk. In an on-chain world where anonymity and transparency coexist, we support enterprises, individuals and public institutions across the full cycle: defense beforehand, response in the moment, forensics afterwards.',
       'From Hong Kong, an international financial centre, we serve the Asia-Pacific region and clients worldwide. A "zero vector" is the origin of a coordinate system — we aim to be the neutral, verifiable reference frame of the virtual asset world.',
     ],
     quote: '"Technology as our eyes, evidence as our measure — rebuilding accountable trust in an anonymous world."',
@@ -109,7 +122,7 @@ export default {
     emailLabel: 'Email',
     email: 'support@zerovector.hk',
     cta: 'Send an Inquiry',
-    responseNote: 'We typically respond within 1–2 business days',
+    responseNote: 'General inquiries typically receive a reply within 1–2 business days',
   },
   footer: {
     tagline: 'A Hong Kong–based virtual asset RegTech company: blockchain analytics · asset security · digital forensics.',
@@ -117,10 +130,10 @@ export default {
       {
         title: 'Services',
         links: [
-          { text: 'On-chain Analytics & Investigations', href: '#services' },
-          { text: 'Wallet & Asset Security', href: '#services' },
-          { text: 'Digital Forensics & Expert Reporting', href: '#services' },
-          { text: 'Public Sector Solutions', href: '#services' },
+          { text: 'On-chain Analytics & Investigations', href: 'services/investigations/' },
+          { text: 'Wallet & Asset Security', href: 'services/asset-security/' },
+          { text: 'Digital Forensics & Expert Reporting', href: 'services/digital-forensics/' },
+          { text: 'Public Sector Solutions', href: 'services/public-sector/' },
         ],
       },
       {
@@ -128,14 +141,15 @@ export default {
         links: [
           { text: 'Sealr', href: 'https://sealr.io' },
           { text: 'MerkleClaw', href: 'https://merkleclaw.com' },
-          { text: 'KeyLure', href: '#keylure' },
+          { text: 'KeyLure', href: 'products/#keylure' },
         ],
       },
       {
         title: 'Company',
         links: [
-          { text: 'About', href: '#about' },
-          { text: 'Contact', href: '#contact' },
+          { text: more.insights, href: 'insights/' },
+          { text: 'About', href: 'about/' },
+          { text: 'Contact', href: 'contact/' },
         ],
       },
     ],

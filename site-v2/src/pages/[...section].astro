@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import Services from '../components/Services.astro';
+import Products from '../components/Products.astro';
+import Inquiry from '../components/Inquiry.astro';
+import tw from '../content/zh-tw.js';
+import cn from '../content/zh-cn.js';
+import en from '../content/en.js';
+
+export function getStaticPaths() {
+  const languages = { tw, cn, en };
+  return Object.values(languages).flatMap(t => {
+    const routes = ['services', 'products', 'about', 'contact', 'insights',
+      ...t.services.items.map(s => 'services/' + s.slug)];
+    return routes.map(route => {
+      const altPaths = Object.fromEntries(Object.entries(languages)
+        .map(([code, language]) => [code, language.path + route + '/']));
+      return { params: { section: t.path.slice(1) + route }, props: { t, route, altPaths } };
+    });
+  });
+}
+
+const { t, route, altPaths } = Astro.props;
+const [section, slug] = route.split('/');
+const m = t.more;
+const service = t.services.items.find(s => s.slug === slug);
+const [title, description] = service ? [service.title, service.desc] : {
+  services: [t.services.title, t.services.sub],
+  products: [m.compare, t.products.sub],
+  about: [t.about.title, t.meta.description],
+  insights: [m.title, m.intro],
+  contact: [t.contact.title, m.mailHint],
+}[section];
+const path = t.path + route + '/';
+const topic = service ? '?topic=' + service.slug : section === 'products' ? '?topic=product' : '';
+const org = { '@id': 'https://zerovector.hk/#organization' };
+const schema = {
+  '@context': 'https://schema.org', url: 'https://zerovector.hk' + path, name: title, description,
+  ...(service ? { '@type': 'Service', serviceType: title, provider: org,
+    ...(slug === 'public-sector' ? { areaServed: ['Hong Kong SAR', 'Mainland China'] } : {}) }
+    : section === 'insights' ? { '@type': 'Article', headline: title, author: org, inLanguage: t.lang }
+    : { '@type': section === 'about' ? 'AboutPage' : section === 'contact' ? 'ContactPage' : 'CollectionPage',
+        publisher: org, inLanguage: t.lang }),
+};
+const page = { ...t, section, path, home: t.path, altPaths, langHrefs: altPaths, schema,
+  meta: { title: title + ' — ZEROVECTOR', description } };
+---
+<Base t={page}>
+  <div class="subhero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label={m.navigation}>
+        <a href={t.path}>{m.home}</a><span>/</span>
+        {service ? <a href={t.path + 'services/'}>{t.nav.services}</a> : (section === 'contact' ? t.nav.cta : t.nav[section] || m.insights)}
+      </nav>
+      <h1>{title}</h1>
+      <p>{section === 'contact' ? t.contact.desc : description}</p>
+    </div>
+  </div>
+  <div class="wrap subpage">
+    {section === 'contact' && <Inquiry t={t} />}
+    {section === 'products' && <Products t={t} detailed />}
+    {section === 'services' && !service && <Services t={t} />}
+    {service && (
+      <div class="service-detail">
+        <div>
+          {[m.scope, m.outputs, m.prepare].map((label, i) => (
+            <section class="reading">
+              <h2>{label}</h2><p>{m.services[slug][i]}</p>
+            </section>
+          ))}
+        </div>
+        <aside class="contact-card">
+          <h2>{t.nav.services}</h2>
+          {t.services.items.map(item => (
+            <a href={t.path + 'services/' + item.slug + '/'} aria-current={item.slug === slug ? 'page' : undefined}>{item.title}</a>
+          ))}
+          <a class="detail-link" href={t.path + 'insights/'}>{m.sample} →</a>
+        </aside>
+      </div>
+    )}
+    {section === 'about' && (
+      <div class="reading">
+        <h2>{m.who}</h2><p>{m.whoBody}</p>
+        <p class="about-quote">{t.about.quote}</p>
+        <h2>{m.coverage}</h2><p>{m.coverageBody}</p>
+        <a class="detail-link" href={t.path + 'products/'}>{m.compare} →</a>
+        <h2>{t.nav.services}</h2>
+        <p>{t.services.items.find(s => s.slug === 'public-sector').desc}</p>
+        <a class="detail-link" href={t.path + 'services/'}>{t.services.title} →</a>
+      </div>
+    )}
+    {section === 'insights' && (
+      <article class="reading">
+        <p class="eyebrow">{m.illustrative}</p>
+        <h2>{m.question}</h2><p>{m.questionBody}</p>
+        <div class="ledger">
+          <div><time>09:10 UTC</time><b>A → B</b><strong>100</strong></div>
+          <div><time>09:14 UTC</time><b>B → C</b><strong>70</strong></div>
+        </div>
+        <h2>{m.observed}</h2><p>{m.observedBody}</p>
+        <h2>{m.inference}</h2><p>{m.inferenceBody}</p>
+        <h2>{m.review}</h2><p>{m.reviewBody}</p>
+        <a class="detail-link" href={t.path + 'services/investigations/'}>{t.services.items[0].title} →</a>
+      </article>
+    )}
+    {['services', 'about'].includes(section) && (
+      <section class="process">
+        <h2>{m.process}</h2>
+        <ol>{m.steps.map(step => <li><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>
+        <p>{m.limit}</p>
+      </section>
+    )}
+    {section !== 'contact' && (
+      <div class="next-step">
+        <h2>{t.contact.title}</h2>
+        <a href={t.path + 'contact/' + topic} class="btn btn-primary">{t.nav.cta} →</a>
+      </div>
+    )}
+  </div>
+</Base>
